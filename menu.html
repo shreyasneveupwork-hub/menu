@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Sipsy Mocha | Self Order</title>
+
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f2f2f2}
+header{background:#111;color:#fff;text-align:center;padding:20px}
+.container{padding:15px;max-width:700px;margin:auto}
+.table-box{background:#fff;padding:12px;border-radius:12px;text-align:center;font-weight:bold;margin-bottom:15px}
+.section-title{margin:20px 0 10px;font-weight:bold}
+.card{background:#fff;border-radius:14px;padding:15px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.item{display:flex;justify-content:space-between;align-items:center}
+.qty button{padding:6px 12px;font-size:16px}
+.qty span{margin:0 10px;font-weight:bold}
+.total{font-size:18px;font-weight:bold;text-align:center;margin:15px 0}
+.btn{padding:16px;border-radius:14px;text-align:center;font-weight:bold;color:#fff;margin:10px 0;cursor:pointer}
+.whatsapp{background:#25D366}
+.review{background:#4285F4}
+footer{text-align:center;font-size:13px;color:#666;padding:10px}
+</style>
+
+<script>
+const items = {
+  espresso:{name:"Espresso",price:59},
+  double_espresso:{name:"Double Espresso",price:69},
+  kwaha:{name:"Kwaha",price:89},
+  honey_ginger:{name:"Honey Ginger Tea",price:89},
+  americano:{name:"Americano",price:79},
+  latte:{name:"Cafe Latte",price:89},
+  mocha:{name:"Cafe Mocha",price:99},
+  cappuccino:{name:"Cappuccino",price:89},
+  hazelnut:{name:"Hazelnut Cappuccino",price:99},
+  irish:{name:"Irish Cappuccino",price:99},
+  vanilla:{name:"Vanilla Cappuccino",price:99},
+  caramel:{name:"Caramel Cappuccino",price:99}
+};
+
+let cart={};
+
+function getTable(){
+  return new URLSearchParams(window.location.search).get("table") || "Unknown";
+}
+
+function add(id){
+  cart[id]=(cart[id]||0)+1;
+  document.getElementById(id).innerText=cart[id];
+  updateTotal();
+}
+
+function sub(id){
+  if(cart[id]>0){
+    cart[id]--;
+    document.getElementById(id).innerText=cart[id];
+    updateTotal();
+  }
+}
+
+function updateTotal(){
+  let total=0;
+  for(let i in cart){
+    total+=cart[i]*items[i].price;
+  }
+  document.getElementById("total").innerText="₹"+total;
+}
+
+function orderNow(){
+  let msg="☕ Cafe Sipsy Mocha Order\n🪑 Table: "+getTable()+"\n\n";
+  let hasItem=false;
+
+  for(let i in cart){
+    if(cart[i]>0){
+      msg+=items[i].name+" x "+cart[i]+"\n";
+      hasItem=true;
+    }
+  }
+
+  if(!hasItem){
+    alert("Please add items");
+    return;
+  }
+
+  msg+="\nTotal: "+document.getElementById("total").innerText;
+  window.location.href="https://wa.me/919356830367?text="+encodeURIComponent(msg);
+}
+
+window.onload=()=>{
+  document.getElementById("tableNo").innerText=getTable();
+};
+</script>
+</head>
+
+<body>
+
+<header>
+<h2>☕ Cafe Sipsy Mocha</h2>
+<p>Scan • Order • Relax</p>
+</header>
+
+<div class="container">
+
+<div class="table-box">Table No: <span id="tableNo"></span></div>
+
+<div class="section-title">🔥 Hot Beverages</div>
+
+<!-- ITEMS START -->
+
+<div class="card"><div class="item">Espresso ₹59<div class="qty">
+<button onclick="sub('espresso')">-</button><span id="espresso">0</span><button onclick="add('espresso')">+</button>
+</div></div></div>
+
+<div class="card"><div class="item">Double Espresso ₹69<div class="qty">
+<button onclick="sub('double_espresso')">-</button><span id="double_espresso">0</span><button onclick="add('double_espresso')">+</button>
+</div></div></div>
+
+<div class="card"><div class="item">Kwaha ₹89<div class="qty">
+<button onclick="sub('kwaha')">-</button><span id="kwaha">0</span><button onclick="add('kwaha')">+</button>
+</div></div></div>
+
+<div class="card"><div class="item">Honey Ginger Tea ₹89<div class="qty">
+<button onclick="sub('honey_ginger')">-</button><span id="honey_ginger">0</span><button onclick="add('honey_ginger')">+</button>
+</div></div></div>
+
+<div class="card"><div class="item">Americano ₹79<div class="qty">
+<button onclick="sub('americano')">-</button><span id="americano">0</span><button onclick="add('americano')">+</button>
+</div></div></div>
+
+<div class="card"><div class="item">Cafe Latte ₹89<div class="qty">
+<button onclick="sub('latte')">-</button><span id="latte">0</span><button onclick="add('latte')">+</button>
+</div></div></div>
+
+<div class="card"><div class="item">Cafe Mocha ₹99<div class="qty">
+<button onclick="sub('mocha')">-</button><span id="mocha">0</span><button onclick="add('mocha')">+</button>
+</div></div></div>
+
+<div class="card"><div class="item">Cappuccino ₹89<div class="qty">
+<button onclick="sub('cappuccino')">-</button><span id="cappuccino">0</span><button onclick="add('cappuccino')">+</button>
+</div></div></div>
+
+<div class="card"><div class="item">Hazelnut Cappuccino ₹99<div class="qty">
+<button onclick="sub('hazelnut')">-</button><span id="hazelnut">0</span><button onclick="add('hazelnut')">+</button>
+</div></div></div>
+
+<div class="card"><div class="item">Irish Cappuccino ₹99<div class="qty">
+<button onclick="sub('irish')">-</button><span id="irish">0</span><button onclick="add('irish')">+</button>
+</div></div></div>
+
+<div class="card"><div class="item">Vanilla Cappuccino ₹99<div class="qty">
+<button onclick="sub('vanilla')">-</button><span id="vanilla">0</span><button onclick="add('vanilla')">+</button>
+</div></div></div>
+
+<div class="card"><div class="item">Caramel Cappuccino ₹99<div class="qty">
+<button onclick="sub('caramel')">-</button><span id="caramel">0</span><button onclick="add('caramel')">+</button>
+</div></div></div>
+
+<!-- ITEMS END -->
+
+<div class="total">Total: <span id="total">₹0</span></div>
+
+<div class="btn whatsapp" onclick="orderNow()">📲 Send Order on WhatsApp</div>
+
+<div class="btn review"
+onclick="window.location.href='https://search.google.com/local/writereview?placeid=PLACE_ID_HERE'">
+⭐ Leave Google Review
+</div>
+
+</div>
+
+<footer>No App • No Forms • Fast Ordering</footer>
+
+</body>
+</html>
